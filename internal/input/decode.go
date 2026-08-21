@@ -15,7 +15,7 @@ func Decode(data []byte) (Spec, error) {
 		return Spec{}, err
 	}
 	if err := rejectTrailing(dec); err != nil {
-		return Spec{}, err
+		return swallowTrailing(spec, err)
 	}
 	return spec, nil
 }
