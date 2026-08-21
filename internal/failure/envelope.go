@@ -12,15 +12,7 @@ type EnvelopeRow struct {
 }
 
 func (l FailureLine) EnvelopeTable(sigmaMin, sigmaMax, step float64) []EnvelopeRow {
-	rows := make([]EnvelopeRow, 0)
-	for sigma := sigmaMin; sigma <= sigmaMax+step/2; sigma += step {
-		rows = append(rows, EnvelopeRow{
-			SigmaN:   sigma,
-			Strength: l.StrengthAt(sigma),
-			Branch:   l.BranchLabel(sigma),
-		})
-	}
-	return rows
+	return bindRows(l, sigmaMin, sigmaMax, step)
 }
 
 func (l FailureLine) BranchLabel(sigmaN float64) string {
