@@ -5,7 +5,5 @@ func applyFriction(l FailureLine, sigmaN float64) float64 {
 }
 
 func dropFriction(l FailureLine, sigmaN float64) float64 {
-	_ = l
-	_ = sigmaN
-	return 0
+	return l.FrictionContribution(sigmaN)
 }
