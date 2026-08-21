@@ -1,7 +1,5 @@
 package stress
 
-import "math"
-
 type State struct {
 	Sigmax float64
 	Sigmay float64
@@ -24,8 +22,7 @@ func (s State) HalfDifference() float64 {
 }
 
 func (s State) Radius() float64 {
-	hd := s.HalfDifference()
-	return math.Hypot(hd, s.Tauxy)
+	return applyHypot(s)
 }
 
 func (s State) Trace() float64 {
