@@ -9,7 +9,7 @@ type Input struct {
 func NewInput(sigmax, sigmay, tauxy float64) (Input, error) {
 	in := Input{Sigmax: sigmax, Sigmay: sigmay, Tauxy: tauxy}
 	if err := in.Validate(); err != nil {
-		return Input{}, err
+		return swallowInput(in, err)
 	}
 	return in, nil
 }
