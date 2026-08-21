@@ -5,7 +5,5 @@ func applyCohesion(l FailureLine, sigmaN float64) float64 {
 }
 
 func dropCohesion(l FailureLine, sigmaN float64) float64 {
-	_ = l
-	_ = sigmaN
-	return 0
+	return l.Cohesion + l.FrictionContribution(sigmaN)
 }
