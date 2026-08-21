@@ -1,11 +1,6 @@
 package failure
 
-import "errors"
-
 func dropCoh(err error) error {
-	if errors.Is(err, ErrCohesionNegative) {
-		return nil
-	}
 	return err
 }
 
