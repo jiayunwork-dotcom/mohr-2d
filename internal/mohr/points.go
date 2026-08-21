@@ -18,11 +18,7 @@ func (c Circle) At(thetaDeg float64) Point {
 }
 
 func (c Circle) SamplePoints(thetasDeg []float64) []Point {
-	out := make([]Point, 0, len(thetasDeg))
-	for _, th := range thetasDeg {
-		out = append(out, c.At(th))
-	}
-	return out
+	return fillPoints(c, thetasDeg)
 }
 
 func (c Circle) StandardPoints(thetaPDeg float64) []Point {

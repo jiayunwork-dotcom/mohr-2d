@@ -21,10 +21,10 @@ func (c Circle) CheckPrincipalPlane(thetaPDeg float64) error {
 }
 
 func (c Circle) CheckPointsOnCircle(thetasDeg []float64) error {
-	for _, th := range thetasDeg {
-		p := c.At(th)
-		if !p.SatisfiesCircle(c, Tolerance) {
-			return fmt.Errorf("plane theta=%g gives %s off the circle", th, p)
+	pts := c.SamplePoints(thetasDeg)
+	for i, th := range thetasDeg {
+		if !pts[i].SatisfiesCircle(c, Tolerance) {
+			return fmt.Errorf("plane theta=%g gives %s off the circle", th, pts[i])
 		}
 	}
 	return nil
