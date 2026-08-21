@@ -22,7 +22,7 @@ func (l FailureLine) FrictionContribution(sigmaN float64) float64 {
 }
 
 func (l FailureLine) StrengthAt(sigmaN float64) float64 {
-	return l.Cohesion + l.FrictionContribution(sigmaN)
+	return l.Cohesion + applyFriction(l, sigmaN)
 }
 
 func (l FailureLine) InterceptOnNormalAxis() float64 {
