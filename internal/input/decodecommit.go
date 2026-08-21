@@ -1,9 +1,6 @@
 package input
 
 func dropTrail(err error) error {
-	if err != nil {
-		return nil
-	}
 	return err
 }
 
