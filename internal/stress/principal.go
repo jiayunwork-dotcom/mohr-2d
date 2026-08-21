@@ -11,7 +11,7 @@ type Principal struct {
 
 func (s State) Principal() Principal {
 	avg := s.AverageNormal()
-	r := s.Radius()
+	r := applyRadius(s)
 	twoTheta := math.Atan2(2*s.Tauxy, s.Sigmax-s.Sigmay)
 	return Principal{
 		Sigma1:    avg + r,
