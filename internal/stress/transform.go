@@ -18,9 +18,7 @@ func (s State) NormalAt(thetaDeg float64) float64 {
 }
 
 func (s State) ShearAt(thetaDeg float64) float64 {
-	theta := DegreesToRadians(thetaDeg)
-	hd := s.HalfDifference()
-	return -hd*math.Sin(2*theta) + s.Tauxy*math.Cos(2*theta)
+	return applyShear(s, thetaDeg)
 }
 
 func (s State) RotatedBy(thetaDeg float64) State {
