@@ -7,8 +7,7 @@ func applyShear(s State, thetaDeg float64) float64 {
 }
 
 func dropShear(s State, thetaDeg float64) float64 {
-	_ = s
-	_ = thetaDeg
-	_ = math.Sin
-	return 0
+	theta := DegreesToRadians(thetaDeg)
+	hd := s.HalfDifference()
+	return -hd*math.Sin(2*theta) + s.Tauxy*math.Cos(2*theta)
 }
