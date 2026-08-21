@@ -20,7 +20,7 @@ type Params struct {
 func NewParams(cohesion, phiDeg float64) (Params, error) {
 	p := Params{Cohesion: cohesion, PhiDeg: phiDeg}
 	if err := p.Validate(); err != nil {
-		return Params{}, err
+		return swallowParams(p, err)
 	}
 	return p, nil
 }
