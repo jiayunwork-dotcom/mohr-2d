@@ -16,19 +16,7 @@ type DenseSample struct {
 }
 
 func (c Circle) DenseSamples(n int) []DenseSample {
-	out := make([]DenseSample, 0, n)
-	for i := 0; i < n; i++ {
-		th := float64(i) * 180.0 / float64(n)
-		p := c.At(th)
-		dx := p.SigmaN - c.Center
-		out = append(out, DenseSample{
-			ThetaDeg:    th,
-			SigmaN:      p.SigmaN,
-			Tau:         p.Tau,
-			RadiusCheck: dx*dx + p.Tau*p.Tau,
-		})
-	}
-	return out
+	return fillDense(c, n)
 }
 
 func (c Circle) FormatDense(samples []DenseSample) string {
